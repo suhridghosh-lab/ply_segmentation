@@ -426,7 +426,8 @@ class Step2Panel(QWidget):
         self.z_step = SpinRow(
             "Z step size (um):", 0.01, 100.0, 0.1, 4, 1.0,
             "Physical distance between Z slices in micrometres.\n"
-            "PLY z coordinates are in um — divided by this to get slice index.\n"
+            "PLY z coordinates are in XY-pixel units (not um, not slices).\n"
+            "Slice index = ply_z / ZScale, where ZScale = z_step / xy_pixel.\n"
             "Also stored in .npz for Step 4 volume calculation."
         )
         note = QLabel(

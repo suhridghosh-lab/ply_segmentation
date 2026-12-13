@@ -65,7 +65,6 @@ So `z_slice = ply_z / ZScale`, where `ZScale = z_step_um / xy_pixel_um`. With 0.
 - Step 2 writes `<cell_name>_mask.npz`; Steps 3 and 4 look for `*_mask.npz`.
 - Steps 3 and 4 require the number of channel names to equal the image's channel count (the GUI's auto-detect fills this in).
 - Step 3 loads the whole hyperstack into RAM; Step 4 reads only each cell's bounding box from disk.
-- The tooltip on the Step 2 Z-step field says PLY z is in µm; it is actually in XY-pixel units, as described above. The conversion in the code is correct.
 - `master_gui_mac.py` is the GUI. Despite the name, nothing in it is macOS-specific other than the `Menlo` log font.
 - Step 0 needs `matplotlib`, which was missing from the original requirements and has been added.
 - Requires TIFFs interpretable as C/Z/Y/X (a T axis, if present, uses the first timepoint).
