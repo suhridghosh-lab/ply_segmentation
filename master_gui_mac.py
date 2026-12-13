@@ -232,6 +232,7 @@ class Step0Panel(QWidget):
         note.setStyleSheet("color: gray; font-size: 11px;")
 
         og.addWidget(self.channel)
+        og.addWidget(self.xy_pixel)
         og.addWidget(self.z_step)
         og.addWidget(note)
         layout.addWidget(opts_grp)
