@@ -1,0 +1,11 @@
+# Cell Microscopy Pipeline
+# pip install -r requirements.txt
+open3d
+trimesh
+numpy
+scipy
+tifffile
+pandas
+opencv-python
+matplotlib
+PySide6
