@@ -2,20 +2,16 @@
 
 Use 3D segmented `.ply` files (LimeSeg convention) to pull out the matching voxels from a multichannel `.tif` hyperstack, one cell at a time, and measure them.
 
-## Status: partial code drop
+## Files
 
-This repository currently contains only part of the pipeline:
-
-| File | Role | Included |
-|---|---|---|
-| `step1_combine_ply.py` | Step 1 – merge `.ply` files into one colour-coded `.ply` | yes |
-| `diagnose_pipeline.py` | Step 0 – check PLY / mask / TIF coordinate alignment | yes |
-| `master_gui_mac.py` | PySide6 GUI | yes |
-| `step2_voxelise.py` | Step 2 – PLY → voxel mask `.npz` | **no** |
-| `step3_extract_tifs.py` | Step 3 – masked per-channel TIF export | **no** |
-| `step4_measure.py` | Step 4 – volume / intensity CSV | **no** |
-
-The GUI imports steps 2–4 lazily, so it launches without them, but running those steps will fail with `ModuleNotFoundError` until the files are added. Step 1 and Step 0 (Step 0 also needs the outputs of steps 2–3) are runnable.
+| File | Role |
+|---|---|
+| `master_gui_mac.py` | PySide6 GUI that drives all steps |
+| `step1_combine_ply.py` | Step 1 – merge `.ply` files into one colour-coded `.ply` |
+| `step2_voxelise.py` | Step 2 – per-cell `.ply` → filled voxel mask `.npz` |
+| `step3_extract_tifs.py` | Step 3 – masked per-channel TIFs per cell |
+| `step4_measure.py` | Step 4 – volume / intensity CSV |
+| `diagnose_pipeline.py` | Step 0 – check PLY / mask / TIF coordinate alignment |
 
 ## Install
 
@@ -65,6 +61,11 @@ So `z_slice = ply_z / ZScale`, where `ZScale = z_step_um / xy_pixel_um`. With 0.
 
 ## Notes
 
+- Step 2 voxelises **every** `.ply` under its input folder (recursively). Do not point it at a folder containing the combined `.ply` from Step 1, or the combined mesh will be treated as one giant cell. Step 1 output is for viewing only.
+- Step 2 writes `<cell_name>_mask.npz`; Steps 3 and 4 look for `*_mask.npz`.
+- Steps 3 and 4 require the number of channel names to equal the image's channel count (the GUI's auto-detect fills this in).
+- Step 3 loads the whole hyperstack into RAM; Step 4 reads only each cell's bounding box from disk.
+- The tooltip on the Step 2 Z-step field says PLY z is in µm; it is actually in XY-pixel units, as described above. The conversion in the code is correct.
 - `master_gui_mac.py` is the GUI. Despite the name, nothing in it is macOS-specific other than the `Menlo` log font.
 - Step 0 needs `matplotlib`, which was missing from the original requirements and has been added.
 - Requires TIFFs interpretable as C/Z/Y/X (a T axis, if present, uses the first timepoint).
