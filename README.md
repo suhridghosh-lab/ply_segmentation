@@ -6,7 +6,7 @@ Use 3D segmented `.ply` files (LimeSeg convention) to pull out the matching voxe
 
 | File | Role |
 |---|---|
-| `master_gui_mac.py` | PySide6 GUI that drives all steps |
+| `master_gui.py` | PySide6 GUI that drives all steps |
 | `step1_combine_ply.py` | Step 1 – merge `.ply` files into one colour-coded `.ply` |
 | `step2_voxelise.py` | Step 2 – per-cell `.ply` → filled voxel mask `.npz` |
 | `step3_extract_tifs.py` | Step 3 – masked per-channel TIFs per cell |
@@ -26,7 +26,7 @@ pip install -r requirements.txt
 GUI:
 
 ```bash
-python master_gui_mac.py
+python master_gui.py
 ```
 
 Step 1 from the command line:
@@ -65,6 +65,6 @@ So `z_slice = ply_z / ZScale`, where `ZScale = z_step_um / xy_pixel_um`. With 0.
 - Step 2 writes `<cell_name>_mask.npz`; Steps 3 and 4 look for `*_mask.npz`.
 - Steps 3 and 4 require the number of channel names to equal the image's channel count (the GUI's auto-detect fills this in).
 - Step 3 loads the whole hyperstack into RAM; Step 4 reads only each cell's bounding box from disk.
-- `master_gui_mac.py` is the GUI. Despite the name, nothing in it is macOS-specific other than the `Menlo` log font.
+- The GUI log uses the `Menlo` font (macOS). On other systems Qt substitutes another font automatically.
 - Step 0 needs `matplotlib`, which was missing from the original requirements and has been added.
 - Requires TIFFs interpretable as C/Z/Y/X (a T axis, if present, uses the first timepoint).
