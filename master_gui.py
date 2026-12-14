@@ -11,7 +11,6 @@ PySide6 GUI for the Cell Microscopy Pipeline.
 
 Usage:  python master_gui.py
 
-Platform: macOS
 """
 from __future__ import annotations
 
