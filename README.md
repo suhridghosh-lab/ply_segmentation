@@ -13,10 +13,6 @@ Use 3D segmented `.ply` files (LimeSeg convention) to pull out the matching voxe
 | `step4_measure.py` | Step 4 – volume / intensity CSV |
 | `diagnose_pipeline.py` | Step 0 – check PLY / mask / TIF coordinate alignment |
 
-## Versions
-
-The files above are the original pipeline. A newer, self-contained version (mesh slicing for Step 2, automatic scale detection) is in [`versions/v3_meshslice`](versions/v3_meshslice); see [`versions/README.md`](versions/README.md) for how it differs.
-
 ## Install
 
 Python 3.9+ recommended.
